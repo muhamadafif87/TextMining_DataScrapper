@@ -249,26 +249,6 @@ def render_dashboard(df: pd.DataFrame, meta: dict | None) -> None:
                 value=f"{row['Jumlah']:,} tweet"
             )
 
-    # Distribusi Kelas
-    st.subheader("Distribusi Kelas Emosi / Target Label")
-    dist = labels.value_counts().rename_axis("kelas").reset_index(name="jumlah")
-    dist["persentase"] = dist["jumlah"] / dist["jumlah"].sum() * 100
-    dist["label_teks"] = dist.apply(
-        lambda r: f"{r['jumlah']:,} ({r['persentase']:.1f}%)", axis=1
-    )
-
-    fig_dist = px.bar(
-        dist,
-        x="kelas",
-        y="jumlah",
-        color="kelas",
-        text="label_teks",
-        labels={"kelas": "Kategori Emosi / Sentimen", "jumlah": "Jumlah Komentar"},
-    )
-    fig_dist.update_traces(textposition="outside")
-    fig_dist.update_layout(showlegend=False, height=430)
-    st.plotly_chart(fig_dist, use_container_width=True)
-
     # Top Keywords
     st.subheader("Top Keywords")
     if df["teks_analisis"].str.strip().eq("").all():

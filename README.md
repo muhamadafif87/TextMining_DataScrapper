@@ -121,13 +121,14 @@ Prototipe web dibangun menggunakan **Streamlit** (`app.py`) untuk menampilkan ri
 2. **Pastikan artifact model sudah tersedia** 
 Jika file metadata dan hasil evaluasi di folder models/ serta output/ belum dibuat, jalankan skrip training terlebih dahulu:
 
-Bash
-python -m svm.train_svm
+   ```bash
+   python -m svm.train_svm
 
 3. **Jalankan aplikasi web**
 
-Bash
-streamlit run app.py
+   ```bash
+   streamlit run app.py
+
 Browser akan otomatis membuka alamat http://localhost:8501.
 
 **Catatan:**
