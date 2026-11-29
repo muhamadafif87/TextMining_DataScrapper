@@ -41,74 +41,6 @@ ID_ANCHOR_RE = re.compile(
     re.IGNORECASE,
 )
 
-EMOJI_TOKEN_MAP: dict[str, str] = {
-    # Laughter / sarcasm / amusement
-    "🤣": " emo_tawa ",
-    "😂": " emo_tawa ",
-    "😹": " emo_tawa ",
-    "😆": " emo_tawa ",
-    "😝": " emo_tawa ",
-    "🤪": " emo_tawa ",
-    "🤭": " emo_tawa ",
-    "😅": " emo_tawa ",
-    "😁": " emo_tawa ",
-    "😜": " emo_tawa ",
-    # Crying / distress / sadness
-    "😭": " emo_nangis ",
-    "😢": " emo_nangis ",
-    "😥": " emo_nangis ",
-    "😓": " emo_nangis ",
-    "😔": " emo_sedih ",
-    "💔": " emo_sedih ",
-    "🥺": " emo_sedih ",
-    "😞": " emo_sedih ",
-    "🥀": " emo_sedih ",
-    "🥲": " emo_sedih ",
-    "🥹": " emo_sedih ",
-    # Anger / outrage
-    "😡": " emo_marah ",
-    "🤬": " emo_marah ",
-    "💢": " emo_marah ",
-    "🔥": " emo_marah ",
-    "👊": " emo_marah ",
-    "😤": " emo_marah ",
-    "🖕": " emo_marah ",
-    # Fear / anxiety
-    "😰": " emo_takut ",
-    "😱": " emo_takut ",
-    "😨": " emo_takut ",
-    "🫣": " emo_takut ",
-    "⚠": " emo_takut ",
-    "🚨": " emo_takut ",
-    "😬": " emo_takut ",
-    # Disgust
-    "🤢": " emo_jijik ",
-    "🤮": " emo_jijik ",
-    "💩": " emo_jijik ",
-    "🤡": " emo_jijik ",
-    # Surprise / confusion
-    "😲": " emo_kaget ",
-    "😳": " emo_kaget ",
-    "🤔": " emo_kaget ",
-    "👀": " emo_kaget ",
-    "❓": " emo_kaget ",
-    "⁉": " emo_kaget ",
-    "🤯": " emo_kaget ",
-    "🧐": " emo_kaget ",
-    # Positive / support
-    "👍": " emo_positif ",
-    "👏": " emo_positif ",
-    "🙌": " emo_positif ",
-    "💯": " emo_positif ",
-    "🥰": " emo_positif ",
-    "✨": " emo_positif ",
-    "🙏": " emo_positif ",
-    "❤": " emo_positif ",
-    "💚": " emo_positif ",
-    "🫶": " emo_positif ",
-    "🫡": " emo_positif ",
-}
-
 SLANG_DICT: dict[str, str] = {
     "yg": "yang",
     "yng": "yang",
@@ -573,21 +505,12 @@ def is_valid_opinion_tweet(raw_text: str, is_spam_suspect: bool = False) -> tupl
     return True, "ok"
 
 
-def _replace_emojis(text: str) -> str:
-    text = text.replace("\ufe0f", "").replace("\ufe0e", "")
-    for emoji_char, token in EMOJI_TOKEN_MAP.items():
-        if emoji_char in text:
-            text = text.replace(emoji_char, token)
-    return text
-
-
 def stem_indonesian(token: str) -> str:
     """Lightweight deterministic affix stripper preserving key domain/emotion roots."""
     if (
         len(token) <= 4
         or "_" in token
         or token in PROTECTED_ROOTS
-        or token.startswith("emo_")
         or token.startswith("tawa_")
     ):
         return token
@@ -628,7 +551,6 @@ def stem_indonesian(token: str) -> str:
 def normalize_for_lexicon(text: str) -> str:
     """Normalize text while retaining punctuation hints for the rule-based labeler."""
     cleaned = strip_scraper_artifacts(text)
-    cleaned = _replace_emojis(cleaned)
     cleaned = URL_RE.sub(" ", cleaned)
     cleaned = MENTION_RE.sub(" ", cleaned)
     cleaned = HASHTAG_SYMBOL_RE.sub(r" \1 ", cleaned)
@@ -650,7 +572,6 @@ def preprocess_text(text: str) -> str:
     cleaned = strip_scraper_artifacts(text)
     if not cleaned:
         return ""
-    cleaned = _replace_emojis(cleaned)
     cleaned = URL_RE.sub(" ", cleaned)
     cleaned = MENTION_RE.sub(" ", cleaned)
     cleaned = HASHTAG_SYMBOL_RE.sub(r" \1 ", cleaned)

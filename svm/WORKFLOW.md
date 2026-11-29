@@ -23,7 +23,9 @@ The project has transitioned from fine-grained emotion classification (**Ekman-7
 | `noise` | 265 | 5.72% | **Excluded (Filter)** | Mentions/URLs only, spam, gambling, promo, or uncontextual fragments |
 | **Total** | **4,633** | **100.00%** | **4,368 Valid Rows** | Spans 177 distinct `conversation_id` groups |
 
-After text preprocessing (normalizing informal text, removing URLs/mentions, negation binding, emoji token mapping), 9 rows became empty and 22 exact duplicate texts were removed, leaving **4,337 usable rows** across **177 unique conversation groups**.
+After text preprocessing (normalizing informal text, removing URLs/mentions, and negation binding; emoji characters are discarded and never mapped to sentiment features), 9 rows became empty and 22 exact duplicate texts were removed, leaving **4,337 usable rows** across **177 unique conversation groups**.
+
+The existing model artifacts and evaluation metrics were produced with emoji-token preprocessing. Retrain and re-evaluate the SVM after this preprocessing change before treating the metrics as representative of the emoji-independent model. Emoji shown alongside predicted labels are presentation-only.
 
 ---
 

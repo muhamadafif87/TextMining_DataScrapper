@@ -135,7 +135,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "rapist": 2.2, "genocida": 2.0, "genosida": 1.9, "racist": 2.0,
         "homophobic": 1.8, "queerphobic": 1.8, "represif": 1.9, "dobol": 2.1,
         "kontol": 2.3, "yaelah": 1.6, "hajar": 1.8, "bacot": 2.2, "bacod": 2.2,
-        "congor": 2.2, "ngehek": 2.0, "taik": 1.9, "emo_marah": 2.6,
+        "congor": 2.2, "ngehek": 2.0, "taik": 1.9,
     },
     "sarkas": {
         "tawa_wkwk": 1.6, "sarkas": 2.5, "ironi": 2.3, "irony": 2.3, "nyindir": 2.2,
@@ -145,7 +145,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "ciee": 1.9, "ytta": 1.9, "yang_tahu_saja": 2.0, "buzzer": 1.6, "buzzers": 1.6,
         "denial": 1.6, "halu": 1.8, "delulu": 1.9, "halusinasi": 1.7, "karma": 1.5,
         "backfire": 2.1, "karma": 1.5, "sok": 1.4, "pura": 1.3, "palsu": 1.6,
-        "kocak": 1.8, "ngakak": 1.8, "lol": 1.5, "emo_tawa": 1.7,
+        "kocak": 1.8, "ngakak": 1.8, "lol": 1.5,
     },
     "kecewa": {
         "kecewa": 2.6, "mengecewakan": 2.7, "sayang": 1.1, "percuma": 2.2, "sia": 1.5,
@@ -169,7 +169,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "respect": 2.0, "juara": 2.0, "sukses": 2.0, "semangat": 1.7, "lanjutkan": 2.0,
         "gas": 1.4, "top": 1.6, "nice": 1.8, "good": 1.7, "great": 1.9, "agree": 2.1,
         "support": 1.9, "proud": 2.1, "happy": 2.3, "love": 1.8, "cinta": 1.6,
-        "damai": 1.6, "sehat": 1.4, "selamat": 1.7, "emo_positif": 2.4,
+        "damai": 1.6, "sehat": 1.4, "selamat": 1.7,
     },
     "takut": {
         "takut": 2.6, "khawatir": 2.5, "mengkhawatirkan": 2.7, "cemas": 2.5, "waswas": 2.5,
@@ -180,7 +180,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "teror": 2.2, "darurat": 2.0, "kiamat": 1.8, "azab": 2.0, "bencana": 2.0,
         "laten": 1.9, "konflik": 1.6, "horor": 2.2, "horror": 2.2, "scary": 2.4,
         "afraid": 2.5, "fear": 2.4, "worried": 2.4, "worry": 2.2, "anxious": 2.4,
-        "danger": 2.1, "threat": 1.7, "nervous": 2.1, "frightened": 2.5, "emo_takut": 2.6,
+        "danger": 2.1, "threat": 1.7, "nervous": 2.1, "frightened": 2.5,
     },
     "jijik": {
         "jijik": 2.8, "menjijikkan": 2.9, "sejijik": 2.8, "najis": 2.7, "sudi": 2.2,
@@ -190,7 +190,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "penyimpangan": 1.9, "menyimpang": 1.9, "kelainan": 2.0, "penyakit": 1.8,
         "menular": 1.7, "aib": 2.1, "memalukan": 2.0, "malu": 1.5, "cuih": 2.6,
         "cih": 2.4, "disgusting": 2.8, "gross": 2.5, "nasty": 2.4, "filthy": 2.5,
-        "trash": 2.1, "scum": 2.5, "sickening": 2.6, "emo_jijik": 2.8,
+        "trash": 2.1, "scum": 2.5, "sickening": 2.6,
     },
     "sedih": {
         "sedih": 2.6, "menyedihkan": 2.7, "nangis": 2.4, "menangis": 2.5, "tangis": 2.3,
@@ -201,7 +201,6 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "berdaya": 1.4, "maaf": 1.5, "sorry": 2.0, "horrible": 2.2, "sad": 2.5,
         "tragic": 2.3, "tragedy": 2.3, "painful": 2.2, "cry": 2.3, "crying": 2.3,
         "tears": 2.2, "heartbroken": 2.6, "hopeless": 2.3, "miserable": 2.4,
-        "emo_sedih": 2.5, "emo_nangis": 1.9,
     },
     "terkejut": {
         "kaget": 2.6, "terkejut": 2.7, "syok": 2.6, "shock": 2.5, "heran": 2.3,
@@ -211,7 +210,7 @@ UNIGRAM_LEXICON: dict[str, dict[str, float]] = {
         "mengapa": 1.6, "bagaimana": 1.4, "benarkah": 2.2, "seriusan": 2.3, "serius": 1.4,
         "massa": 1.3, "nyangka": 2.1, "kebalik": 1.9, "nalar": 1.8, "mempertanyakan": 2.1,
         "confused": 2.3, "surprised": 2.5, "shocked": 2.6, "what": 1.2, "why": 1.2,
-        "weird": 2.1, "strange": 2.1, "unbelievable": 2.4, "emo_kaget": 2.6,
+        "weird": 2.1, "strange": 2.1, "unbelievable": 2.4,
     },
 }
 
@@ -285,7 +284,7 @@ def score_emotions(raw_text: str) -> EmotionLabelResult:
                     cues.append(f"{emo}:{tok}")
 
     # Layer D: Pragmatic, punctuation, sarcasm co-occurrence, and ALL-CAPS boosts
-    has_laugh = ("tawa_wkwk" in alpha_tokens) or ("emo_tawa" in alpha_tokens)
+    has_laugh = "tawa_wkwk" in alpha_tokens
     has_political_target = any(
         w in norm
         for w in (
@@ -303,9 +302,6 @@ def score_emotions(raw_text: str) -> EmotionLabelResult:
         cues.append("pragmatic:laugh+anger->sarkas")
     elif has_laugh and scores["jijik"] >= 1.5:
         scores["sarkas"] += 1.2
-    elif "emo_tawa" in alpha_tokens and not has_political_target and scores["marah"] == 0 and scores["jijik"] == 0:
-        scores["senang"] += 1.2
-
     # Question marks & interrogatives -> terkejut (if not dominated by pure hostility)
     q_count = raw_clean.count("?")
     excl_count = raw_clean.count("!")
